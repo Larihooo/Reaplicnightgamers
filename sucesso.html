@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Sucesso!</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container" style="text-align:center; padding-top:50px">
+        <div class="card">
+            <h1 style="color:var(--accent)">Pagamento Aprovado! 🎮</h1>
+            <p>Aqui está o seu produto:</p>
+            
+            <div id="box-entrega" style="background:black; padding:20px; border:2px dashed var(--accent); margin:20px 0; font-size:1.2rem; word-break:break-all;">
+                Carregando...
+            </div>
+
+            <p style="color:#94a3b8; font-size:0.9rem">Salve este código agora.</p>
+            <a href="index.html"><button>Voltar à Loja</button></a>
+        </div>
+    </div>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const entrega = params.get('entrega');
+        if(entrega) {
+            document.getElementById('box-entrega').innerText = decodeURIComponent(entrega);
+        } else {
+            window.location.href = "index.html";
+        }
+    </script>
+</body>
+</html>
